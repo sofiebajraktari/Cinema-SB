@@ -1,38 +1,6 @@
 <?php
 include 'db_connecting.php';
 
-$description = "Eventi i parë";
-$image = "eveniipare.jpg";
-
-$sql = "INSERT INTO events (description, image) VALUES ('$description', '$image')";
-
-if ($conn->query($sql) === TRUE) {
-    echo "Të dhënat janë shtuar me sukses!";
-} else {
-    echo "Gabim gjatë shtimit të të dhënave: " . $conn->error;
-}
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Add Event</title>
-</head>
-<body>
-    <h2>Add New Event</h2>
-    <form action="addevents.php" method="post">
-        <label for="description">Description:</label>
-        <input type="text" name="description" required>
-
-        <label for="image">Image path:</label>
-        <input type="text" name="image" required>
-
-        <button type="submit">Add Event</button>
-    </form>
-</body>
-</html>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
