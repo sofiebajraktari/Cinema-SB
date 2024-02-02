@@ -1,3 +1,31 @@
+<?php
+include 'db_connecting.php';
+
+$connection;
+
+function __construct (){
+    $conn=new connecting;
+    $this->connection =$conn-> startConnection();
+}
+function insertRezervimet ($rezervimet) {
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $film = $_POST['movie'];
+    $data = $_POST['date'];
+    $numri_vendeve = $_POST['seats'];
+    $emri = $_POST['name'];
+    $email = $_POST['email'];
+    $telefoni = $_POST['phone'];
+
+    $sql = "INSERT INTO rezervimet (film, data, numri_vendeve, emri, email, telefoni) 
+            VALUES ('$film', '$data', '$numri_vendeve', '$emri', '$email', '$telefoni')";
+
+    if ($conn->query($sql) === TRUE) {
+        echo "Rezervimi u krye me sukses!";
+    } else {
+        echo "Gabim gjatë rezervimit: " . $conn->error;
+    }
+}
 <html>
   <head>
     <link rel="stylesheet" type="text/css" href="missing.css"/>
