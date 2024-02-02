@@ -60,7 +60,7 @@ if ($conn->query($sql) === TRUE) {
                     <li><a href="evente.php">Evente</a></li>
                     <li><a href="Registration.php">Regjistrohu ketu</a></li>
                     <li><a href="contactform.php"> Contact Us</a></li>
-                    <li><a href="aboutus.php">About Us</a></li>
+                    <li><a href="AboutUS.php">About Us</a></li>
                 </ul>
             </div>
         </div>
