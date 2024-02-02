@@ -1,38 +1,3 @@
-<?php
-include 'db_connecting.php';
-
-class Kontakti {
-    private $connection;
-
-    public function __construct() {
-        $conn = new db_connecting;
-        $this->connection = $conn->startConnection();
-    }
-
-    public function insertKontakti($emri, $email, $mesazhi) {
-        $sql = "INSERT INTO kontakti (name, email, message) 
-                VALUES ('$emri', '$email', '$mesazhi')";
-
-        if ($this->connection->query($sql) === TRUE) {
-            echo "Mesazhi u dërgua me sukses!";
-        } else {
-            echo "Gabim gjatë dërgimit të mesazhit: " . $this->connection->error;
-        }
-    }
-}
-
-$kService = new Kontakti();
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $emri = $_POST['name'];
-    $email = $_POST['email'];
-    $mesazhi = $_POST['message'];
-
-    $kService->insertKontakti($emri, $email, $mesazhi);
-}
-?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
