@@ -2,11 +2,6 @@
 include 'db_connecting.php';
 session_start();
 
-if (isset($_SESSION['admin_name'])) {
-    header("Location: admin_dashboard.php");
-    exit();
-}
-
 if (isset($_POST['submit'])) {
     $email = mysqli_real_escape_string($conn, $_POST['email']);
     $password = $_POST['password'];
@@ -34,6 +29,7 @@ if (isset($_POST['submit'])) {
         $error[] = 'Incorrect email or password!';
     }
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -47,47 +43,30 @@ if (isset($_POST['submit'])) {
 <body>
     <div class="container">
         <div class="form-box">
-            <form action="db_connecting.php" method="post" name="Formfill" onsubmit="return validation()">
+            <form action="" method="post" name="Formfill" onsubmit="return validation()">
                 <h2>Login In</h2>
                 <p id="result"></p>
                 <div class="input-box">
                     <i class='bx bxs-envelope'></i>
-                    <input type="email" name="Email" placeholder="Email">
+                    <input type="email" name="email" placeholder="Email">
                 </div>
                 <div class="input-box">
                     <i class='bx bxs-lock-alt'></i>
-                    <input type="password" name="Password" placeholder="Password">
+                    <input type="password" name="password" placeholder="Password">
                 </div>
                 <div class="button">
-                    <input type="submit" class="btn" value="Login">
+                    <input type="submit" class="btn" name="submit" value="Login">
                 </div>
             </form>
         </div>
     </div>
     
-    <form action="" method="post" name="Formfill" onsubmit="return validation()">
-    <div class="input-box">
-        <i class='bx bxs-envelope'></i>
-        <input type="email" name="email" placeholder="Email">
-    </div>
-    <div class="input-box">
-        <i class='bx bxs-lock-alt'></i>
-        <input type="password" name="password" placeholder="Password">
-    </div>
-    <div class="button">
-        <input type="submit" class="btn" name="submit" value="Login">
-    </div>
-</form>
-      <?php
-            if (isset($_SESSION['admin_name'])) {
-                echo '<a href="admin_dashboard.php" class="btn">Admin Dashboard</a>';
-            }
-            ?>
-        </div>
-    </form>
+    <?php
+    if (isset($_SESSION['admin_name'])) {
+        echo '<a href="admin_dashboard.php" class="btn">Admin Dashboard</a>';
+    }
+    ?>
+    
     <script src="JavaScript/login.js"></script>
 </body>
 </html>
-<?php
-
-
